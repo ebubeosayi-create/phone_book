@@ -1,0 +1,56 @@
+import sys
+
+def initial_phonebook():
+    phone_book = []
+
+    try:
+        rows = int(input("please enter the initial number of contacts: "))
+        if rows <0:
+            print("Number of contacts cannot be negative")
+            return phone_book
+    except ValueError:
+         print("Please Enter a valid number.")
+         return phone_book
+
+    for i in range (rows):
+        print(f"\nEnter contact {i+1} details:")
+        print("Note: * indicates mandatory fields")
+        print("-" + 60)
+
+        contact = get_contact_details()
+        phone_book.append(contact)
+        return phone_book
+
+def get_contact_details():
+    name = input("Enter a name: ").strip()
+
+    if name == "":
+            print(  "Name is a mandatory field.")
+            return get_contact_details()
+        
+        #phone
+    while True:
+            try:
+                number = int(input("Enter a number*: "))
+                break
+            except ValueError:
+                print("Print enter a valid phone number.")
+
+        #Email
+    email = input("Enter e-mail addreess: ").strip()
+
+    if email== "":
+        email = None
+
+    dob = input("Enter date ob birth(dd/mm/yy): ").strip()
+    if dob == "":
+        dob= None
+
+    category= input("Enter category (Family/Friends/Work/Others):").strip()
+
+
+    if category == "":
+        category = None
+        
+        #Returning all details as a list
+    return[name. number, email, dob, category]
